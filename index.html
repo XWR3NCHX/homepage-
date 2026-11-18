@@ -1,83 +1,139 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101720">
-  <meta name="description" content="Portail personnel pour les outils Genshin Impact, Honkai: Star Rail et Fate/Grand Order.">
-  <title>Portail de jeux — Accueil</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./main.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FGO NA Helper — Guide & Tracker</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="hero">
-    <nav class="topbar" aria-label="Navigation">
-      <a class="logo" href="index.html"><span class="logo-symbol">✦</span> MON PORTAIL</a>
-      <a class="top-link" href="#jeux">Explorer les jeux ↓</a>
-    </nav>
-    <div class="hero-content">
-      <p class="eyebrow">TON UNIVERS DE JEU</p>
-      <h1>Tout ton univers,<br><span>au même endroit.</span></h1>
-      <p class="hero-copy">Retrouve tes fiches, tes guides et tes outils pour préparer tes prochaines aventures.</p>
-      <a class="primary-button" href="#jeux">Choisir un jeu <span aria-hidden="true">↘</span></a>
+  <header class="topbar">
+    <div class="brand">
+      <a href="../index.html" class="back-link">← Accueil</a>
+      <h1>Fate/Grand Order <span class="badge">NA</span></h1>
     </div>
-    <div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="farm">📦 Farm Matériaux</button>
+      <button class="tab-btn" data-tab="training">⚔️ Training Ground</button>
+      <button class="tab-btn" data-tab="bond">💎 Bond Level</button>
+      <button class="tab-btn" data-tab="planning">📅 Events & Bannières 2026</button>
+      <button class="tab-btn" data-tab="grand">👑 Grand Servants</button>
+    </nav>
   </header>
 
-  <main id="jeux">
-    <div class="section-heading">
-      <div><p class="eyebrow">BIBLIOTHÈQUE</p><h2>Choisis ton jeu</h2></div>
-      <p class="section-copy">Les sections disponibles sont accessibles directement depuis leurs cartes.</p>
-    </div>
-
-    <section class="game-grid" aria-label="Jeux disponibles">
-      <article class="game-card game-genshin">
-        <div class="game-art" aria-hidden="true"><span>✦</span><span class="art-caption">TEYVAT</span></div>
-        <div class="game-content">
-          <div class="game-label">SECTION DISPONIBLE</div>
-          <h3>Genshin Impact</h3>
-          <p>Consulte tes fiches de personnages et prépare tes artéfacts.</p>
-          <div class="card-links">
-            <a class="card-link" href="https://XWR3NCHX.github.io/Genshin-fiche/" target="_blank" rel="noopener noreferrer">
-              <span><strong>Fiches de personnages</strong><small>Ouvrir le site existant</small></span><span class="arrow">↗</span>
-            </a>
-            <a class="card-link" href="https://XWR3NCHX.github.io/Genshin-artefacts/" target="_blank" rel="noopener noreferrer">
-              <span><strong>Artéfacts &amp; planification</strong><small>Catalogue et liste de souhaits</small></span><span class="arrow">↗</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="game-card game-starrail">
-        <div class="game-art" aria-hidden="true"><span>✧</span><span class="art-caption">ASTRAL EXPRESS</span></div>
-        <div class="game-content">
-          <div class="game-label upcoming">EN PRÉPARATION</div>
-          <h3>Honkai: Star Rail</h3>
-          <p>Une future section pour les personnages, les reliques et les builds.</p>
-          <span class="coming-pill">Bientôt disponible</span>
-        </div>
-      </article>
-
-      <article class="game-card game-fate">
-        <div class="game-art" aria-hidden="true"><span>◇</span><span class="art-caption">GRAND ORDER</span></div>
-        <div class="game-content">
-          <div class="game-label upcoming">EN PRÉPARATION</div>
-          <h3>Fate/Grand Order</h3>
-          <p>Une future section dédiée aux servants et aux ressources du jeu.</p>
-          <span class="coming-pill">Bientôt disponible</span>
-        </div>
-      </article>
+  <main class="container">
+    <!-- ONGLET 1 : FARM -->
+    <section id="tab-farm" class="tab-panel active">
+      <div class="controls">
+        <input type="text" id="farm-search" placeholder="Rechercher un matériau (ex: Proof of Hero, Evil Bone, Dragon Fang...)" />
+        <select id="farm-rarity">
+          <option value="all">Toutes raretés</option>
+          <option value="bronze">Bronze (A3xx)</option>
+          <option value="silver">Argent (A2xx)</option>
+          <option value="gold">Or (A1xx)</option>
+        </select>
+      </div>
+      <div id="farm-grid" class="cards-grid"></div>
     </section>
 
-    <section class="info-strip">
-      <span class="info-icon">ⓘ</span>
-      <p><strong>Un portail, plusieurs sites.</strong> Chaque section reste hébergée dans son propre dépôt GitHub. Cette page sert simplement de point d’entrée et crée les liens entre les projets.</p>
+    <!-- ONGLET 2 : TRAINING GROUND -->
+    <section id="tab-training" class="tab-panel">
+      <h2>Rotation Hebdomadaire & Coût en Gemmes</h2>
+      <div class="card">
+        <h3>📅 Planning des Classes (Training Ground)</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th><th>Dimanche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Archer</td><td>Lancer</td><td>Berserker <br><small>+ All</small></td><td>Rider <br><small>+ All</small></td><td>Caster</td><td>Assassin</td><td>Saber</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : BOND LEVEL (Style cartes sélectionnables + Tri automatique) -->
+    <section id="tab-bond" class="tab-panel">
+      <div class="stats-bar" id="bond-stats"></div>
+      
+      <!-- Formulaire d'ajout de servant -->
+      <div class="card add-servant-card">
+        <h3>➕ Ajouter un nouveau Servant</h3>
+        <form id="add-servant-form" class="controls" style="margin-top: 1rem; margin-bottom: 0;">
+          <input type="text" id="new-servant-name" placeholder="Nom du Servant (ex: Castoria, Oberon...)" required />
+          <select id="new-servant-class" required>
+            <option value="">Sélectionner la classe</option>
+            <option value="Saber">Saber</option>
+            <option value="Archer">Archer</option>
+            <option value="Lancer">Lancer</option>
+            <option value="Rider">Rider</option>
+            <option value="Caster">Caster</option>
+            <option value="Assassin">Assassin</option>
+            <option value="Berserker">Berserker</option>
+            <option value="Ruler">Ruler</option>
+            <option value="Avenger">Avenger</option>
+            <option value="Alter Ego">Alter Ego</option>
+            <option value="Moon Cancer">Moon Cancer</option>
+            <option value="Pretender">Pretender</option>
+            <option value="Foreigner">Foreigner</option>
+            <option value="Beast">Beast</option>
+          </select>
+          <select id="new-servant-prio" required>
+            <option value="Priorité 1">Priorité 1 (Haute)</option>
+            <option value="Priorité 2">Priorité 2</option>
+            <option value="Priorité 3">Priorité 3</option>
+            <option value="En attente">En attente</option>
+          </select>
+          <button type="submit" class="tab-btn active">Ajouter</button>
+        </form>
+      </div>
+
+      <div class="controls" style="margin-top: 1.5rem;">
+        <input type="text" id="bond-search" placeholder="Filtrer par Servant ou Classe..." />
+        <select id="bond-filter">
+          <option value="all">Tous les Servants</option>
+          <option value="todo">À faire (Prioritaires)</option>
+          <option value="max">Bond Max atteint</option>
+        </select>
+      </div>
+
+      <!-- Grille de cartes sélectionnables façon Artefacts Genshin -->
+      <div id="bond-cards-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- ONGLET 4 : EVENTS & BANNIÈRES 2026 -->
+    <section id="tab-planning" class="tab-panel">
+      <div class="cards-grid">
+        <div class="card">
+          <h3>🗓️ Roadmap Events NA 2026</h3>
+          <img src="assets/event-2026.png" alt="Roadmap Events FGO NA 2026" style="width:100%; border-radius:8px; margin-top:0.75rem;" />
+        </div>
+        <div class="card">
+          <h3>✨ Calendrier des Bannières NA 2026</h3>
+          <img src="assets/banniere-2026.png" alt="Bannières FGO NA 2026" style="width:100%; border-radius:8px; margin-top:0.75rem;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 5 : GRAND SERVANTS -->
+    <section id="tab-grand" class="tab-panel">
+      <h2>👑 Sélection Grand Graph</h2>
+      <div class="cards-grid">
+        <div class="card"><img src="assets/grand-1.png" alt="Grand Graph 1" style="width:100%; border-radius:8px;" /></div>
+        <div class="card"><img src="assets/grand-2.png" alt="Grand Graph 2" style="width:100%; border-radius:8px;" /></div>
+        <div class="card"><img src="assets/grand-3.png" alt="Grand Graph 3" style="width:100%; border-radius:8px;" /></div>
+        <div class="card"><img src="assets/grand-4.png" alt="Grand Graph 4" style="width:100%; border-radius:8px;" /></div>
+        <div class="card"><img src="assets/grand-5.png" alt="Grand Graph 5" style="width:100%; border-radius:8px;" /></div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a class="logo footer-logo" href="index.html"><span class="logo-symbol">✦</span> MON PORTAIL</a>
-    <p>Projet fan-made non officiel. Les jeux et leurs contenus appartiennent à leurs ayants droit.</p>
-  </footer>
+  <script src="app.js"></script>
 </body>
 </html>
